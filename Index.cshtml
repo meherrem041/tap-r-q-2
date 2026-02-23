@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "School Info";
+}
+
+<style>
+    table {
+        border-collapse: collapse; /* xətləri birləşdirir */
+        width: 60%;
+    }
+
+    th, td {
+        border: 1px solid black; /* xanalar arası xətlər */
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+
+<h2>Müəllimlər</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Ad</th>
+        <th>Fənn</th>
+    </tr>
+    @foreach (var teacher in ViewBag.Teachers)
+    {
+        <tr>
+            <td>@teacher.Id</td>
+            <td>@teacher.Name</td>
+            <td>@teacher.Subject</td>
+        </tr>
+    }
+</table>
+
+<br />
+
+<h2>Kitablar</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Kitabın adı</th>
+        <th>Müəllif</th>
+    </tr>
+    @foreach (var book in ViewBag.Books)
+    {
+        <tr>
+            <td>@book.Id</td>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+        </tr>
+    }
+</table>
